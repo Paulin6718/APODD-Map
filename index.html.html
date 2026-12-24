@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Les adresses du type /pole-centre/cove doivent trouver assets/ et pdf/ à la racine du site. */
+  if (/^https?:$/.test(location.protocol)) {
+    const base = document.createElement("base");
+    base.href = location.pathname.replace(/pole-[^/]*(\/[^/]*)?\/?$/, "").replace(/[^/]*$/, "");
+    document.currentScript.after(base);
+  }
+</script>
+<title>Carte de spatialisation des ODD par pôle de développement - APODD 2030</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header>
+  <h1>Carte de spatialisation des ODD par pôle de développement</h1>
+  <p id="sub">Cliquez sur un pôle pour voir les cibles prioritaires associées.</p>
+</header>
+<div class="layout">
+  <div class="sheet" id="sheet">
+    <div class="frame" id="frame">
+      <div class="mapbox">
+        <div class="loading" id="loading">Chargement de la carte…</div>
+        <div id="map" role="application" aria-label="Carte des pôles de développement du Bénin"></div>
+        <div class="ticks t-top" id="tTop"></div>
+        <div class="ticks t-left" id="tLeft"></div><div class="ticks t-right" id="tRight"></div>
+      </div>
+      <div class="credits"><span><b>Source :</b> APODD, 2026</span><span><b>Réalisation :</b> Ambassadeurs ODD APODD</span></div>
+      <div class="ticks t-bottom" id="tBottom"></div>
+    </div>
+  </div>
+  <aside id="panel"></aside>
+</div>
+<section class="polepage" id="polePage" hidden></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/geo.js"></script>
+<script src="assets/js/outils.js"></script>
+<script src="assets/js/documents.js"></script>
+<script src="assets/js/carte.js"></script>
+<script src="assets/js/pages.js"></script>
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
