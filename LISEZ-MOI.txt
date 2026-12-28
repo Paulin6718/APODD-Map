@@ -1,5 +1,5 @@
 Les 77 documents PDF sont à la racine du dépôt, pas dans des dossiers par pôle.
 
-Le site associe les noms de communes aux fichiers cible_*.pdf. Les exceptions de
-noms sont définies dans DOCS_COMMUNES, dans config.js. Pour remplacer un
-document, conserver son nom de fichier actuel ou mettre à jour cette association.
+Les chemins exacts des 77 PDF sont associés aux communes dans DOCS_COMMUNES,
+dans config.js. Pour remplacer un document, conserver son nom de fichier actuel
+ou mettre à jour cette association.

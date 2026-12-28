@@ -26,6 +26,7 @@ const adressesPossibles = (pole, commune) => {
 const trouverDocument = (pole, c) => {
   const integre = DOCS_INTEGRES[c];
   if (integre && !/^https?:$/.test(location.protocol)) return Promise.resolve(integre); // page ouverte hors site (fichier local, aperçu) : document intégré
+  if (DOCS_COMMUNES[c]) return Promise.resolve(adresseComplete(DOCS_COMMUNES[c]));
   const liste = adressesPossibles(pole, c),
     next = (i) =>
       i >= liste.length
