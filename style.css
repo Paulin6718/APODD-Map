@@ -497,29 +497,10 @@ aside h2 {
 }
 @media (max-width: 600px) {
   .credits {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 3px 8px;
-    white-space: normal;
-    line-height: 1.2;
-    text-align: center;
-  }
-  .t-top {
-    top: 0;
-  }
-  .t-bottom {
-    bottom: 0;
-  }
-  .t-top,
-  .t-bottom {
-    z-index: 500;
-    overflow: hidden;
-    height: 16px;
-    font-size: 0.55rem;
-  }
-  .t-left,
-  .t-right {
-    display: none;
+    gap: 10px;
+    white-space: nowrap;
   }
   .scalebar {
     padding: 2px 6px 0 4px;
