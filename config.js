@@ -3,13 +3,18 @@
 const NAME_FIELD = "Pôle_dév"; // champ du nom de pôle dans la table d'attributs
 
 // Adresses des pages : "chemin" (Vercel, voir vercel.json) ou "hash" (hébergement sans réécriture).
-// Documents : pdf/<pole>/cible_<Commune>.pdf, sans accents (liste dans pdf/LISEZ-MOI.txt).
+// Les PDF sont à la racine du dépôt. Ajouter ici les noms qui diffèrent du nom de la commune.
 // Pour un autre fichier ou un lien externe, ajouter une ligne dans DOCS_COMMUNES.
 const ROUTAGE = "chemin";
-const DOC_FOLDER = "pdf/";
+const DOC_FOLDER = "";
 const DOC_MODELE = "cible_{commune}.pdf"; // façon de nommer les documents ; {commune} est remplacé par le nom de la commune
 const DOCS_COMMUNES = {
-  // "Boukombé": "pdf/pole-nord-ouest/mon-fichier.pdf",
+  "Boukombé": "cible_Boukoumbé.pdf",
+  "Bembèrèkè": "cible_Bemberekè.pdf",
+  "Dassa-Zoumè": "cible_Dassa_Zounmè.pdf",
+  "Klouékanmè": "cible_Klouékamey.pdf",
+  "Za-Kpota": "cible_Zakpota.pdf",
+  "Akpro-Missérété": "cible_Akpro Misserété.pdf",
   // "Kétou": "C:/Users/PC2/Downloads/cible_Kétou.pdf",
   // "Zagnanado": "c:\Users\PC2\Downloads\cible_Zagnanado.pdf",
   // "N'dali": "c:\Users\PC2\Downloads\cible_N'dali.pdf",

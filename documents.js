@@ -1,13 +1,25 @@
 // Les PDF des communes : où les trouver et comment les afficher.
 
-/* Liens possibles du document d'une commune : dossier du pôle + nom du fichier (sans accents, minuscules, ou avec accents) */
+/* Liens possibles du document d'une commune : dossier du pôle ou racine du site, selon la configuration. */
 const adressesPossibles = (pole, commune) => {
   if (DOCS_COMMUNES[commune]) return [adresseComplete(DOCS_COMMUNES[commune])];
-  const dir = adresseComplete(DOC_FOLDER + slug(pole) + "/"),
-    nom = nomDeFichier(commune);
-  return [...new Set([nom, nom.toLowerCase(), commune])].map(
-    (n) => dir + encodeURIComponent(DOC_MODELE.replace("{commune}", n)),
-  );
+  const dir = adresseComplete(
+      DOC_FOLDER ? DOC_FOLDER + slug(pole) + "/" : "",
+    ),
+    noms = new Set([nomDeFichier(commune), commune]);
+  [...noms].forEach((nom) => {
+    noms.add(nom.toLowerCase());
+    noms.add(nom.charAt(0).toUpperCase() + nom.slice(1).toLowerCase());
+    noms.add(nom.replace(/-/g, " "));
+    noms.add(nom.replace(/-/g, "_"));
+    noms.add(nom.replace(/-/g, ""));
+  });
+  const fichiers = new Set();
+  noms.forEach((nom) => {
+    fichiers.add(DOC_MODELE.replace("{commune}", nom));
+    fichiers.add(DOC_MODELE.replace("{commune}", nom).replace(/^cible_/, "Cible_"));
+  });
+  return [...fichiers].map((nom) => dir + encodeURIComponent(nom));
 };
 
 // Donne le lien du PDF, ou false s’il manque
