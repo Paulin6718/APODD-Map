@@ -497,17 +497,12 @@ aside h2 {
 }
 @media (max-width: 600px) {
   .credits {
-    flex-direction: column;
-    align-items: center;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 3px;
+    gap: 3px 8px;
     white-space: normal;
     line-height: 1.2;
     text-align: center;
-  }
-  .credits span {
-    max-width: 100%;
-    overflow-wrap: anywhere;
   }
   .t-top {
     top: 0;
@@ -527,15 +522,15 @@ aside h2 {
     display: none;
   }
   .scalebar {
-    padding: 3px 8px 0 4px;
-    font-size: 0.62rem;
+    padding: 2px 6px 0 4px;
+    font-size: 0.52rem;
     background: rgb(255 255 255 / 82%);
   }
   .sb-bar {
-    height: 5px;
+    height: 4px;
   }
   .sb-lab {
-    height: 12px;
-    margin-top: 2px;
+    height: 10px;
+    margin-top: 1px;
   }
 }

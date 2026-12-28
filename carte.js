@@ -81,8 +81,7 @@ function majEchelle() {
   const y = map.getSize().y / 2,
     kmPerPx =
       map.distance(map.containerPointToLatLng([20, y]), map.containerPointToLatLng([120, y])) / 100000;
-  const etroit = window.matchMedia("(max-width: 600px)").matches,
-    largeurMax = etroit ? Math.min(92, Math.max(72, map.getSize().x * 0.26)) : 105;
+  const largeurMax = window.matchMedia("(max-width: 600px)").matches ? 62 : 105;
   let D = 5;
   [5, 10, 20, 25, 50, 100, 200, 250, 500].forEach((n) => {
     if (n / kmPerPx <= largeurMax) D = n;
@@ -96,7 +95,6 @@ function majEchelle() {
     [w, D + " Km"],
   ].forEach(([x, t], i) => {
     sbLab[i].style.left = x + "px";
-    sbLab[i].style.transform = i === 0 ? "none" : i === 2 ? "translateX(-100%)" : "translateX(-50%)";
     sbLab[i].textContent = t;
   });
 }
@@ -163,11 +161,7 @@ function ajusterCarte() {
   const largeurCadre = Math.round(hauteur * ratio);
   mapEl.style.height = hauteur + "px";
   frame.style.width = largeurCadre + "px";
-  credits.style.fontSize = (
-    window.matchMedia("(max-width: 600px)").matches
-      ? Math.max(9, Math.min(11, largeurCadre * 0.022))
-      : Math.max(8, Math.min(12, largeurCadre / 38))
-  ).toFixed(1) + "px";
+  credits.style.fontSize = Math.max(8, Math.min(12, largeurCadre / 38)).toFixed(1) + "px";
   map.invalidateSize({
     animate: false,
   });
