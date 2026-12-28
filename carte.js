@@ -81,9 +81,10 @@ function majEchelle() {
   const y = map.getSize().y / 2,
     kmPerPx =
       map.distance(map.containerPointToLatLng([20, y]), map.containerPointToLatLng([120, y])) / 100000;
+  const largeurMax = window.matchMedia("(max-width: 600px)").matches ? 62 : 105;
   let D = 5;
   [5, 10, 20, 25, 50, 100, 200, 250, 500].forEach((n) => {
-    if (n / kmPerPx <= 105) D = n;
+    if (n / kmPerPx <= largeurMax) D = n;
   });
   const w = Math.round(D / kmPerPx);
   sbBar.style.width = w + "px";
@@ -124,11 +125,12 @@ const formatDegres = (d, m, dir) => `${d}°${m}'0" ${dir}`;
 function dessinerGraduations() {
   const taille = map.getSize(),
     centre = map.getCenter(),
+    etroit = window.matchMedia("(max-width: 600px)").matches,
     horizontales = [],
     verticales = [];
   LON_TICKS.forEach(([d, m]) => {
     const x = map.latLngToContainerPoint([centre.lat, d + m / 60]).x;
-    if (x > 12 && x < taille.x - 12)
+    if (etroit ? x > 34 && x < taille.x - 34 : x > 12 && x < taille.x - 12)
       horizontales.push(`<span style="left:${x}px">${formatDegres(d, m, "E")}</span>`);
   });
   LAT_TICKS.forEach(([d, m]) => {
@@ -138,8 +140,8 @@ function dessinerGraduations() {
   });
   tTop.innerHTML = horizontales.join("");
   tBottom.innerHTML = horizontales.join("");
-  tLeft.innerHTML = verticales.join("");
-  tRight.innerHTML = verticales.join("");
+  tLeft.innerHTML = etroit ? "" : verticales.join("");
+  tRight.innerHTML = etroit ? "" : verticales.join("");
 }
 
 /* Le cadre épouse la forme du Bénin : même marge (8 % de la hauteur) sur les quatre côtés */

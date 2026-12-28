@@ -75,7 +75,7 @@ function chargerPdfJs() {
   return pdfjsPromise;
 }
 
-// Dessine chaque page du PDF dans la zone
+// Affiche les pages à l’approche de la zone visible pour montrer le document sans attendre le rendu complet.
 async function afficherPdf(url, box, key) {
   try {
     const src = /^data:/.test(url)
@@ -88,28 +88,76 @@ async function afficherPdf(url, box, key) {
     if (pageActuelle !== key) return;
     box.textContent = "";
     const width = box.clientWidth - 18,
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(
+        window.devicePixelRatio || 1,
+        window.matchMedia("(max-width: 820px)").matches ? 1.25 : 1.75,
+      );
+    let pagesRestantes = pdf.numPages;
+    const pages = new WeakMap();
+    const rendrePage = async (placeholder) => {
+      let toile;
+      try {
+        const page = pages.get(placeholder),
+          base = page.getViewport({ scale: 1 }),
+          vue = page.getViewport({ scale: (width / base.width) * dpr });
+        toile = document.createElement("canvas");
+        if (pageActuelle !== key) return;
+        toile.width = Math.round(vue.width);
+        toile.height = Math.round(vue.height);
+        toile.setAttribute("role", "img");
+        toile.setAttribute(
+          "aria-label",
+          "Page " + placeholder.dataset.page + " sur " + pdf.numPages,
+        );
+        placeholder.replaceWith(toile);
+        await page.render({
+          canvasContext: toile.getContext("2d"),
+          viewport: vue,
+        }).promise;
+      } catch (_) {
+        const message = document.createElement("p");
+        message.className = "hint";
+        message.textContent = "L’aperçu de cette page n’est pas disponible.";
+        (toile || placeholder).replaceWith(message);
+      } finally {
+        pagesRestantes--;
+        if (pagesRestantes === 0) observer?.disconnect();
+      }
+    };
+    const observer =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (entries, currentObserver) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  currentObserver.unobserve(entry.target);
+                  rendrePage(entry.target);
+                }
+              });
+            },
+            {
+              root: window.matchMedia("(min-width: 821px)").matches ? box : null,
+              rootMargin: "300px 0px",
+            },
+          )
+        : null;
     for (let i = 1; i <= pdf.numPages; i++) {
       const page = await pdf.getPage(i);
-      if (pageActuelle !== key) return;
-      const vue = page.getViewport({
-        scale:
-          (width /
-            page.getViewport({
-              scale: 1,
-            }).width) *
-          dpr,
-      });
-      const toile = document.createElement("canvas");
-      toile.width = Math.round(vue.width);
-      toile.height = Math.round(vue.height);
-      toile.setAttribute("role", "img");
-      toile.setAttribute("aria-label", "Page " + i + " sur " + pdf.numPages);
-      box.appendChild(toile);
-      await page.render({
-        canvasContext: toile.getContext("2d"),
-        viewport: vue,
-      }).promise;
+      if (pageActuelle !== key) {
+        observer?.disconnect();
+        return;
+      }
+      const base = page.getViewport({ scale: 1 }),
+        placeholder = document.createElement("div");
+      placeholder.className = "pdf-page";
+      placeholder.dataset.page = String(i);
+      placeholder.setAttribute("role", "img");
+      placeholder.setAttribute("aria-label", "Page " + i + " sur " + pdf.numPages);
+      placeholder.style.aspectRatio = `${base.width} / ${base.height}`;
+      box.appendChild(placeholder);
+      pages.set(placeholder, page);
+      if (observer) observer.observe(placeholder);
+      else await rendrePage(placeholder);
     }
     return true;
   } catch (_) {
